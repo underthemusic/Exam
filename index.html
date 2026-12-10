@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TexnoMarket — Yangi avlod texnologiyalari</title>
+
+    <!-- Shriftlar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Ikonkalar -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="#/" class="logo">
+                <span class="logo-icon"><i class='bx bx-store-alt'></i></span>
+                TexnoMarket
+            </a>
+
+            <div class="search">
+                <i class='bx bx-search'></i>
+                <input id="filter" type="text" placeholder="Qidirish: kurtka, SSD, uzuk..." autocomplete="off">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#/katalog?cat=electronics" data-cat="electronics">Elektronika</a></li>
+                <li><a href="#/katalog?cat=jewelery" data-cat="jewelery">Zargarlik</a></li>
+                <li><a href="#/katalog?cat=men" data-cat="men">Erkaklar</a></li>
+                <li><a href="#/katalog?cat=women" data-cat="women">Ayollar</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#/katalog?fav=1" class="icon-btn" id="favLink" aria-label="Sevimlilar">
+                    <i class='bx bx-heart'></i>
+                    <span class="badge" id="favCount" hidden>0</span>
+                </a>
+                <a href="#/savat" class="icon-btn" id="cartLink" aria-label="Savat">
+                    <i class='bx bx-cart'></i>
+                    <span class="badge" id="cartCount" hidden>0</span>
+                </a>
+                <button class="icon-btn burger" id="burger" aria-label="Menyu"><i class='bx bx-menu'></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- API ishlamasa chiqadigan xabar -->
+        <div class="container status" id="status" hidden>
+            <div class="empty card">
+                <i class='bx bx-wifi-off'></i>
+                <h3>Mahsulotlarni yuklab bo'lmadi</h3>
+                <p>Internet aloqasini tekshiring yoki birozdan so'ng qayta urinib ko'ring.</p>
+                <button class="btn btn-primary" id="retryBtn"><i class='bx bx-refresh'></i> Qayta urinish</button>
+            </div>
+        </div>
+
+        <!-- ===================== 1. BOSH SAHIFA ===================== -->
+        <section class="page" id="page-home">
+            <div class="container">
+
+                <div class="hero">
+                    <div class="hero-text">
+                        <span class="hero-badge"><span class="dot"></span> Yangi 2026 kolleksiya</span>
+                        <h1>Yangi avlod texnologiyalari va qurilmalari</h1>
+                        <p>Rasmiy kafolat, tezkor yetkazib berish va qulay muddatli to'lov</p>
+                        <div class="hero-buttons">
+                            <button id="btn" class="btn btn-white btn-lg">Katalogga o'tish <i
+                                    class='bx bx-right-arrow-alt'></i></button>
+                            <button id="credit" class="btn btn-ghost btn-lg">Muddatli to'lov shartlari</button>
+                        </div>
+                    </div>
+                    <div class="hero-visual" id="heroVisual"></div>
+                </div>
+
+                <div class="section-head">
+                    <h2>Kategoriyalar</h2>
+                    <a href="#/katalog" class="link">Barchasi <i class='bx bx-chevron-right'></i></a>
+                </div>
+                <div class="category" id="categoryList"></div>
+
+                <div class="section-head">
+                    <div>
+                        <h2>Eng ko'p sotilayotganlar</h2>
+                        <p>Xaridorlar tomonidan eng ko'p baholangan mahsulotlar</p>
+                    </div>
+                    <a href="#/katalog" class="link">Barchasi <i class='bx bx-chevron-right'></i></a>
+                </div>
+                <div class="product-grid" id="bestsellers"></div>
+
+                <div class="why">
+                    <h2>Nega TexnoMarket?</h2>
+                    <p>Har bir xaridingiz uchun ishonchli xizmat va qulay shartlar</p>
+                    <div class="why-grid">
+                        <div class="why-item">
+                            <i class='bx bx-shield-quarter'></i>
+                            <h3>Rasmiy kafolat</h3>
+                            <p>Barcha mahsulotlarga 1 yildan 3 yilgacha rasmiy kafolat beriladi</p>
+                        </div>
+                        <div class="why-item">
+                            <i class='bx bxs-truck'></i>
+                            <h3>24 soatda yetkazib berish</h3>
+                            <p>Toshkent bo'ylab buyurtmalar ertasi kuniyoq eshigingizgacha</p>
+                        </div>
+                        <div class="why-item">
+                            <i class='bx bx-credit-card'></i>
+                            <h3>0% muddatli to'lov</h3>
+                            <p>12 oygacha ustamasiz, boshlang'ich to'lovsiz bo'lib to'lang</p>
+                        </div>
+                        <div class="why-item">
+                            <i class='bx bx-support'></i>
+                            <h3>24/7 qo'llab-quvvatlash</h3>
+                            <p>Mutaxassislarimiz istalgan vaqtda yordam berishga tayyor</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================== 2. KATALOG ===================== -->
+        <section class="page" id="page-catalog" hidden>
+            <div class="container">
+                <nav class="breadcrumb" id="catalogCrumb"></nav>
+
+                <div class="page-head">
+                    <h1><span id="catalogTitle">Barcha mahsulotlar</span> <small id="catalogCount"></small></h1>
+                    <div class="sort">
+                        <button class="btn btn-outline filter-toggle" id="filterToggle"><i class='bx bx-filter-alt'></i>
+                            Filtrlar</button>
+                        <label for="sortSelect">Saralash:</label>
+                        <select id="sortSelect" class="select">
+                            <option value="popular">Ommabop</option>
+                            <option value="rating">Reyting bo'yicha</option>
+                            <option value="cheap">Avval arzonlari</option>
+                            <option value="expensive">Avval qimmatlari</option>
+                            <option value="name">Nomi (A–Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="catalog">
+                    <aside class="filters card" id="filters">
+                        <div class="filters-head">
+                            <h3>Filtrlar</h3>
+                            <div>
+                                <button class="link" id="resetFilters">Tozalash</button>
+                                <button class="icon-btn filters-close" id="filtersClose" aria-label="Yopish"><i
+                                        class='bx bx-x'></i></button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Kategoriya</h4>
+                            <div id="catFilter"></div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Narx oralig'i (so'm)</h4>
+                            <div class="price-inputs">
+                                <input type="number" class="input" id="minPrice" placeholder="dan" min="0" step="1000">
+                                <input type="number" class="input" id="maxPrice" placeholder="gacha" min="0"
+                                    step="1000">
+                            </div>
+                            <input type="range" class="range" id="priceRange" min="0" max="100" value="100">
+                            <div class="range-labels"><span>0 so'm</span><span id="rangeMax"></span></div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Reyting</h4>
+                            <div class="chips" id="ratingFilter">
+                                <button class="chip active" data-rating="0">Barchasi</button>
+                                <button class="chip" data-rating="3"><i class='bx bxs-star'></i> 3+</button>
+                                <button class="chip" data-rating="4"><i class='bx bxs-star'></i> 4+</button>
+                                <button class="chip" data-rating="4.5"><i class='bx bxs-star'></i> 4.5+</button>
+                            </div>
+                        </div>
+                    </aside>
+                    <div class="filters-backdrop" id="filtersBackdrop" hidden></div>
+
+                    <div>
+                        <div class="product-grid grid-3" id="catalogGrid"></div>
+                        <div class="pagination" id="pagination"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 3. MAHSULOT SAHIFASI ===================== -->
+        <section class="page" id="page-product" hidden>
+            <div class="container" id="productView"></div>
+        </section>
+
+        <!-- ===================== 4. SAVAT VA BUYURTMA ===================== -->
+        <section class="page" id="page-cart" hidden>
+            <div class="container">
+                <a href="#/katalog" class="back-link"><i class='bx bx-left-arrow-alt'></i> Xaridni davom ettirish</a>
+                <h1 class="page-title">Savat va buyurtmani rasmiylashtirish</h1>
+
+                <div class="empty card" id="cartEmpty" hidden>
+                    <i class='bx bx-cart'></i>
+                    <h3>Savatingiz hozircha bo'sh</h3>
+                    <p>Katalogdan yoqqan mahsulotlarni tanlang — ular shu yerda paydo bo'ladi.</p>
+                    <a href="#/katalog" class="btn btn-primary">Katalogga o'tish</a>
+                </div>
+
+                <div class="checkout" id="checkout">
+                    <form class="checkout-main" id="orderForm" novalidate>
+
+                        <div class="card">
+                            <div class="card-head">
+                                <h3>Savatdagi mahsulotlar</h3>
+                                <button type="button" class="link" id="clearCart">Tozalash</button>
+                            </div>
+                            <div id="cartItems"></div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-head">
+                                <h3><i class='bx bxs-truck'></i> Yetkazib berish ma'lumotlari</h3>
+                            </div>
+                            <div class="form-grid">
+                                <label class="field">
+                                    <span>Ism va familiya</span>
+                                    <input type="text" name="name" class="input" placeholder="Masalan: Asadbek Karimov">
+                                    <small class="error"></small>
+                                </label>
+                                <label class="field">
+                                    <span>Telefon raqami</span>
+                                    <input type="tel" name="phone" class="input" placeholder="+998 90 123 45 67">
+                                    <small class="error"></small>
+                                </label>
+                                <label class="field">
+                                    <span>Shahar / Viloyat</span>
+                                    <select name="region" class="select">
+                                        <option value="">Tanlang</option>
+                                        <option>Toshkent shahri</option>
+                                        <option>Toshkent viloyati</option>
+                                        <option>Andijon viloyati</option>
+                                        <option>Buxoro viloyati</option>
+                                        <option>Farg'ona viloyati</option>
+                                        <option>Jizzax viloyati</option>
+                                        <option>Xorazm viloyati</option>
+                                        <option>Namangan viloyati</option>
+                                        <option>Navoiy viloyati</option>
+                                        <option>Qashqadaryo viloyati</option>
+                                        <option>Qoraqalpog'iston Respublikasi</option>
+                                        <option>Samarqand viloyati</option>
+                                        <option>Sirdaryo viloyati</option>
+                                        <option>Surxondaryo viloyati</option>
+                                    </select>
+                                    <small class="error"></small>
+                                </label>
+                                <label class="field">
+                                    <span>Manzil</span>
+                                    <input type="text" name="address" class="input"
+                                        placeholder="Ko'cha, uy va xonadon raqami">
+                                    <small class="error"></small>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-head">
+                                <h3><i class='bx bx-wallet'></i> To'lov usuli</h3>
+                            </div>
+                            <div class="pay-options">
+                                <label class="pay-option">
+                                    <input type="radio" name="payment" value="card" checked>
+                                    <i class='bx bx-credit-card'></i>
+                                    <b>Uzcard / Humo</b>
+                                    <small>Karta orqali onlayn</small>
+                                </label>
+                                <label class="pay-option">
+                                    <input type="radio" name="payment" value="app">
+                                    <i class='bx bx-mobile-alt'></i>
+                                    <b>Click / Payme</b>
+                                    <small>Ilova orqali to'lov</small>
+                                </label>
+                                <label class="pay-option">
+                                    <input type="radio" name="payment" value="cash">
+                                    <i class='bx bx-money'></i>
+                                    <b>Naqd pul</b>
+                                    <small>Qabul qilganda to'lash</small>
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+
+                    <aside class="summary card">
+                        <div class="card-head">
+                            <h3>Buyurtma xulosasi</h3>
+                        </div>
+                        <div class="summary-body">
+                            <div id="summaryRows"></div>
+
+                            <div class="promo">
+                                <label for="promoInput">Promo kod</label>
+                                <div class="promo-row">
+                                    <input type="text" id="promoInput" class="input" placeholder="Kodni kiriting">
+                                    <button type="button" class="btn btn-outline" id="promoBtn">Qo'llash</button>
+                                </div>
+                                <p class="promo-msg" id="promoMsg"></p>
+                            </div>
+
+                            <div class="total-row">
+                                <span>Jami summa</span>
+                                <strong id="totalSum">0 so'm</strong>
+                            </div>
+
+                            <button type="submit" form="orderForm" class="btn btn-primary btn-lg btn-block"
+                                id="submitOrder">
+                                Buyurtmani tasdiqlash <i class='bx bx-check-circle'></i>
+                            </button>
+                            <p class="secure-note"><i class='bx bxs-shield'></i> Xavfsiz to'lov va rasmiy kafolat</p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <a href="#/" class="logo"><span class="logo-icon"><i
+                                class='bx bx-store-alt'></i></span>TexnoMarket</a>
+                    <p>O'zbekistondagi ishonchli texnika, kiyim-kechak va aksessuarlar onlayn do'koni.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="#/katalog">Katalog</a></li>
+                    <li><a href="#/katalog?fav=1">Sevimlilar</a></li>
+                    <li><a href="#/savat">Savat</a></li>
+                    <li><a href="#/" data-credit>Muddatli to'lov</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 TexnoMarket. Barcha huquqlar himoyalangan.</span>
+                <div class="socials">
+                    <a href="#/" aria-label="Telegram"><i class='bx bxl-telegram'></i></a>
+                    <a href="#/" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+                    <span>Toshkent, O'zbekiston</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bildirishnoma (toast) va modal oyna -->
+    <div class="toast" id="toast"></div>
+
+    <div class="modal" id="modal" hidden>
+        <div class="modal-box">
+            <button class="icon-btn modal-close" data-close aria-label="Yopish"><i class='bx bx-x'></i></button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+
+</body>
+
+</html>
